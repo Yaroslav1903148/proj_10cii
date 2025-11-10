@@ -38,3 +38,14 @@ public:
 
 	string showMessage()const override { return "\n=========\n Exception!!!\n Huts cant connect with peacfull\n\n=========\n"; };
 };
+
+class NameException : public ZooException {
+protected:
+	string name;
+public:
+	NameException() { name = " "; };
+	NameException(string text, string name) : ZooException(text) { this->name = name; };
+
+	string showMessage()const override { return "\n=========\n Exception!!!\n Class cant be with noname\n\n=========\n"; };
+
+};

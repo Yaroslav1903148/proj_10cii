@@ -160,7 +160,9 @@ public:
 		};
 	}
 	void addNew(Animal* obj) {
-		
+		if (obj->getName().empty()) {
+			throw new NameException("No name", "Nn");
+		}
 		if (arr.size()>= max) {
 			throw new MaxCapacityException("Max animal in cage", "MaxEn");
 		}

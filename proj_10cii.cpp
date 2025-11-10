@@ -28,9 +28,22 @@ int main() {
 		cage1.addNew(new Gingerbread("Rabbit", true, "forest"));
 		cage1.showAll();
 	}
-	catch (const ZooException& obj1) {
+	catch (ZooException& obj1) {
 		cout << obj1.showMessage() << endl;
 		
+	};
+
+
+	Cage cage2("Kletka2", 1, 3);
+	try {
+		cage2.addNew(new Bird("", false, 120));
+		cage2.addNew(new Fish("", false, true));
+		cage2.addNew(new Gingerbread("", false, "forest"));
+		cage2.showAll();
+	}
+	catch (ZooException* obj) {
+		cout << obj->showMessage() << endl;
+		delete obj;
 	};
 
 
